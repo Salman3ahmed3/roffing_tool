@@ -32,6 +32,19 @@ import { SITE } from '../config/site';
     flagged as steep, which is our working threshold, not a code value.
   </p>
 
+  <h2 id="lean-to">Lean-to and shed roofs</h2>
+  <div class="code-block">
+    rise = high side − low side · pitch = (rise ÷ depth) × 12<br />
+    rafter length = (depth + overhang) × √(1 + (rise ÷ depth)²)<br />
+    roof area = rafter length × roof length<br />
+    rafters = ⌈roof length ÷ spacing⌉ + 1
+  </div>
+  <ul>
+    <li>Rafter length is along the slope, before end cuts. Overhang is a horizontal measurement past the low side.</li>
+    <li>The slope check uses International Residential Code minimums: lapped metal 3/12, or 1/2:12 with lap sealant; standing seam and membranes 1/4:12; asphalt shingles 2/12.</li>
+    <li>Rafter size, posts, footings and snow or wind loads are not calculated.</li>
+  </ul>
+
   <h2 id="roofing">Roofing materials</h2>
   <div class="code-block">
     roof area = footprint × rafter multiplier<br />
@@ -86,7 +99,7 @@ import { SITE } from '../config/site';
 
   <h2>Sources</h2>
   <ol>
-    <li>International Code Council, International Residential Code: R905.1.1, R905.2.2, R905.2.8.5 (roofing); R507 and Table R507.7 (decks).</li>
+    <li>International Code Council, International Residential Code: R905.1.1, R905.2.2, R905.2.8.5, R905.10.2, R905.12.1 (roofing); R507 and Table R507.7 (decks).</li>
     <li>National Roofing Contractors Association, The NRCA Roofing Manual: Steep-slope Roof Systems.</li>
     <li>U.S. OSHA, 29 CFR 1926.501(b)(13), fall protection in residential construction.</li>
     <li>Manufacturer product data for shingle bundle coverage, underlayment roll coverage and concrete mix yield.</li>

@@ -6,16 +6,23 @@ import AdSlot from '../components/AdSlot.astro';
 import Faq from '../components/Faq.astro';
 import RelatedTools from '../components/RelatedTools.astro';
 import { SITE } from '../config/site';
-import { pitchChartRows } from '../lib/calc/pitch';
+import { angleChartRows, pitchChartRows } from '../lib/calc/pitch';
 import { faqLd, webAppLd, type Crumb, type Faq as FaqItem } from '../lib/seo';
 
 const path = '/roof-pitch-calculator/';
+/** App and breadcrumb name; the <title> and H1 also cover "slope" searches. */
 const title = 'Roof Pitch Calculator';
+const seoTitle = 'Roof Pitch Calculator: Slope, Angle & Chart';
+const heading = 'Roof Pitch and Slope Calculator';
 const description =
-  'Free roof pitch calculator. Convert rise and run, an angle or an x/12 pitch into pitch, angle, slope % and rafter multiplier. Feet/inches or metric.';
+  'Free roof pitch and slope calculator. Convert rise and run, degrees or an x/12 pitch into angle, slope % and multiplier, with a roof pitch to degrees chart.';
 const breadcrumbs: Crumb[] = [{ name: 'Home', href: '/' }, { name: 'Roofing' }, { name: title, href: path }];
 
 const faqs: FaqItem[] = [
+  {
+    q: 'Is roof slope the same as roof pitch?',
+    a: 'In everyday use, yes: both describe inches of rise per 12 inches of run, such as 6/12. Strictly, slope is rise over run, while pitch was originally rise over the full span of the roof.',
+  },
   {
     q: 'What is the most common roof pitch?',
     a: 'Most pitched roofs on US homes fall between 4/12 and 9/12, and 6/12 is one of the most frequently used. Pitches in this range suit standard asphalt shingle installation and can be walked on with care.',
@@ -26,11 +33,15 @@ const faqs: FaqItem[] = [
   },
   {
     q: 'How do I convert roof pitch to degrees?',
-    a: 'Divide rise by run and take the arctangent: atan(6 ÷ 12) = 26.57°. The calculator does this for you and shows the result under Angle.',
+    a: 'Divide rise by run and take the arctangent: atan(6 ÷ 12) = 26.57°. A 4/12 pitch is 18.43° and a 12/12 pitch is 45°. The calculator does this for you and shows the result under Angle.',
   },
   {
     q: 'What is a rafter multiplier used for?',
     a: 'Multiply a horizontal run by it to get the sloped length, or multiply a roof’s flat footprint area by it to get the true roof surface area. For a 6/12 pitch the multiplier is 1.118.',
+  },
+  {
+    q: 'How do I calculate roof height from pitch?',
+    a: 'Multiply the run by the pitch and divide by 12. On a gable roof the run is half the building width: a 24 ft wide building has a 12 ft run, so at 6/12 the ridge is 12 × 6 ÷ 12 = 6 ft above the walls.',
   },
   {
     q: 'Can I measure pitch from inside the attic?',
@@ -38,19 +49,24 @@ const faqs: FaqItem[] = [
   },
 ];
 
-const chart = pitchChartRows();
+const chart = pitchChartRows([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18]);
+const angles = angleChartRows();
 const highlighted = new Set([4, 6, 8, 12]);
 
 const common = [
+  { p: '2/12', ratio: 2 / 12, text: '9.46°. Low slope. The lowest slope the code allows for asphalt shingles, with double underlayment.' },
+  { p: '3/12', ratio: 3 / 12, text: '14.04°. Low slope, often used on sheds and porches. The minimum for lapped metal panels without sealant.' },
   { p: '4/12', ratio: 4 / 12, text: '18.43°. Ranch homes and porches. The lowest slope for standard single-layer underlayment under shingles.' },
+  { p: '5/12', ratio: 5 / 12, text: '22.62°. Conventional slope. Takes shingles with standard underlayment.' },
   { p: '6/12', ratio: 6 / 12, text: '26.57°. A very common US residential pitch. Walkable with care.' },
   { p: '8/12', ratio: 8 / 12, text: '33.69°. Common on colonial and two-story homes. Roof jacks recommended for work.' },
+  { p: '10/12', ratio: 10 / 12, text: '39.81°. Steep slope. Plan for roof jacks and fall protection.' },
   { p: '12/12', ratio: 1, text: '45°. Tudor and A-frame styles. Not walkable without fall protection.' },
 ];
 const mini = (r: number) => {
-  // 160×48 thumbnail, 44px tall triangle, width from slope.
-  const h = 44;
-  const w = Math.min(152, h / r);
+  // 160×48 thumbnail: up to 44px tall and 152px wide, always at the true slope.
+  const w = Math.min(152, 44 / r);
+  const h = w * r;
   return `4,46 ${4 + w},46 ${4 + w},${46 - h}`;
 };
 
@@ -60,10 +76,10 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
+<BaseLayout title={seoTitle} description={description} breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
   <PageIntro
-    title={title}
-    lede="Convert rise and run, an angle, or a pitch into all four roof slope measurements instantly."
+    title={heading}
+    lede="Convert rise and run, degrees or an x/12 pitch into roof pitch, angle, slope percentage and rafter multiplier."
     breadcrumbs={breadcrumbs}
   />
 
@@ -129,14 +145,14 @@ const jsonLd = [
 
       <section class="section" aria-labelledby="chart-h">
         <div class="section-head">
-          <h2 id="chart-h">Roof pitch chart</h2>
+          <h2 id="chart-h">Roof pitch to degrees chart</h2>
           <span class="muted small">Highlighted: common residential pitches</span>
         </div>
         <div class="table-wrap">
           <table class="table">
-            <caption class="sr-only">Roof pitch to angle, slope and rafter multiplier, 1/12 to 12/12</caption>
+            <caption class="sr-only">Roof pitch to angle, slope and slope multiplier, 1/12 to 18/12</caption>
             <thead>
-              <tr><th scope="col">Pitch</th><th scope="col">Angle</th><th scope="col">Slope</th><th scope="col">Rafter multiplier</th></tr>
+              <tr><th scope="col">Pitch</th><th scope="col">Angle</th><th scope="col">Slope</th><th scope="col">Slope multiplier</th></tr>
             </thead>
             <tbody>
               {
@@ -151,6 +167,46 @@ const jsonLd = [
               }
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="deg-h">
+        <h2 id="deg-h">Degrees to roof pitch</h2>
+        <p class="prose">Know the angle but not the pitch? These are the x/12 equivalents of common roof angles.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">Roof angle in degrees to x/12 pitch and slope percentage</caption>
+            <thead>
+              <tr><th scope="col">Angle</th><th scope="col">Pitch</th><th scope="col">Slope</th></tr>
+            </thead>
+            <tbody>
+              {
+                angles.map((r) => (
+                  <tr>
+                    <th scope="row">{r.deg}°</th>
+                    <td>{r.pitch}</td>
+                    <td>{r.slope}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section two-col" aria-labelledby="mult-h">
+        <div class="col">
+          <h2 id="mult-h">Roof slope multiplier</h2>
+          <p class="prose">
+            The slope multiplier, also called the pitch multiplier, pitch factor or rafter multiplier, turns a flat
+            measurement into a sloped one. Multiply the footprint by it to get roof area, or the run by it to get rafter
+            length.
+          </p>
+        </div>
+        <div class="code-block" role="group" aria-label="Slope multiplier example">
+          footprint = 40 ft × 30 ft = 1,200 sq ft<br />
+          6/12 multiplier = <b>1.118</b><br />
+          roof area = 1,200 × 1.118 = <b class="accent">1,342 sq ft</b>
         </div>
       </section>
 
@@ -172,7 +228,8 @@ const jsonLd = [
           }
         </ul>
         <p class="prose">
-          Choosing a roofing material? See the <a href="/guides/minimum-roof-slope/">minimum roof slope for each material</a>.
+          Choosing a roofing material? See the <a href="/guides/minimum-roof-slope/">minimum roof slope for each material</a>. For a
+          single-slope roof, use the <a href="/lean-to-roof-calculator/">lean-to and shed roof pitch calculator</a>.
         </p>
       </section>
 

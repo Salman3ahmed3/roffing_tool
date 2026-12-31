@@ -48,6 +48,13 @@ export const TOOLS: NavTool[] = [
     trade: 'Roofing',
   },
   {
+    name: 'Lean-To & Shed Roof',
+    href: '/lean-to-roof-calculator/',
+    desc: 'Pitch, wall height and rafter length for a single-slope roof.',
+    icon: 'M2 6l20 6 M4 7v13 M20 12v8 M4 20h16',
+    trade: 'Roofing',
+  },
+  {
     name: 'Roofing Materials',
     href: '/roofing-calculator/',
     desc: 'Squares, bundles, underlayment and drip edge.',
