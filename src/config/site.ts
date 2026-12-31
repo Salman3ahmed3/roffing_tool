@@ -79,4 +79,7 @@ export const COMPANY_LINKS = [
   { name: 'Methodology', href: '/methodology/' },
 ];
 
-export const GUIDE_LINKS = [{ name: 'Measuring roof pitch', href: '/guides/how-to-measure-roof-pitch/' }];
+export const GUIDE_LINKS = [
+  { name: 'Measuring roof pitch', href: '/guides/how-to-measure-roof-pitch/' },
+  { name: 'Minimum roof slope', href: '/guides/minimum-roof-slope/' },
+];
