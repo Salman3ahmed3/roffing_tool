@@ -48,6 +48,13 @@ export const TOOLS: NavTool[] = [
     trade: 'Roofing',
   },
   {
+    name: 'Rafter Length',
+    href: '/rafter-length-calculator/',
+    desc: 'Rafter length, roof height and cut angles for a gable roof.',
+    icon: 'M2 14L12 5l10 9 M12 5v12 M5 17h14',
+    trade: 'Roofing',
+  },
+  {
     name: 'Lean-To & Shed Roof',
     href: '/lean-to-roof-calculator/',
     desc: 'Pitch, wall height and rafter length for a single-slope roof.',

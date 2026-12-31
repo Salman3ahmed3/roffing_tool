@@ -26,6 +26,7 @@ Static Astro site: roofing, fence and deck calculators. Built from `Calculator S
 | --- | --- |
 | `/` | Homepage with the compact roof pitch calculator |
 | `/roof-pitch-calculator/` | Rise & run / angle / pitch, ft-in or metric, live diagram |
+| `/rafter-length-calculator/` | Gable rafters: length, ridge height, cut angles, count, board length |
 | `/lean-to-roof-calculator/` | Single-slope roof: pitch, high side height, rafter length, minimum slope check |
 | `/roofing-calculator/` | Squares, bundles, underlayment, drip edge (`?pitch=` carries over from the pitch tool) |
 | `/fence-calculator/` | Posts, rails, pickets, concrete bags |

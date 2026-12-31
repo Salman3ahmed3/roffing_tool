@@ -32,6 +32,21 @@ import { SITE } from '../config/site';
     flagged as steep, which is our working threshold, not a code value.
   </p>
 
+  <h2 id="rafters">Rafter length</h2>
+  <div class="code-block">
+    run = (building width − ridge thickness) ÷ 2<br />
+    rafter length = (run + overhang) × √(1 + (pitch ÷ 12)²)<br />
+    ridge height = building width ÷ 2 × pitch ÷ 12<br />
+    plumb cut = atan(pitch ÷ 12) · seat cut = 90° − plumb cut<br />
+    board needed = rafter length + board depth × pitch ÷ 12<br />
+    rafters = 2 × (⌈building length ÷ spacing⌉ + 1)
+  </div>
+  <ul>
+    <li>Gable roof, centered ridge, plumb cuts at the ridge and tail. Board lengths are rounded up to even feet, up to 24 ft.</li>
+    <li>Slopes under 3/12 are flagged because the ridge must be designed as a beam (IRC R802.4.4).</li>
+    <li>Rafter strength, notch limits and snow or wind loads are not checked.</li>
+  </ul>
+
   <h2 id="lean-to">Lean-to and shed roofs</h2>
   <div class="code-block">
     rise = high side − low side · pitch = (rise ÷ depth) × 12<br />
@@ -99,7 +114,7 @@ import { SITE } from '../config/site';
 
   <h2>Sources</h2>
   <ol>
-    <li>International Code Council, International Residential Code: R905.1.1, R905.2.2, R905.2.8.5, R905.10.2, R905.12.1 (roofing); R507 and Table R507.7 (decks).</li>
+    <li>International Code Council, International Residential Code: R905.1.1, R905.2.2, R905.2.8.5, R905.10.2, R905.12.1 (roofing); R802.4.4 (roof framing); R507 and Table R507.7 (decks).</li>
     <li>National Roofing Contractors Association, The NRCA Roofing Manual: Steep-slope Roof Systems.</li>
     <li>U.S. OSHA, 29 CFR 1926.501(b)(13), fall protection in residential construction.</li>
     <li>Manufacturer product data for shingle bundle coverage, underlayment roll coverage and concrete mix yield.</li>
