@@ -30,6 +30,7 @@ Static Astro site: roofing, fence and deck calculators. Built from `Calculator S
 | `/lean-to-roof-calculator/` | Single-slope roof: pitch, high side height, rafter length, minimum slope check |
 | `/roofing-calculator/` | Squares, bundles, underlayment, drip edge (`?pitch=` carries over from the pitch tool) |
 | `/fence-calculator/` | Posts, rails, pickets, concrete bags |
+| `/fence-cost-calculator/` | Wood, panel or chain link cost from the user's own prices (no prices ship) |
 | `/deck-calculator/` | Boards, joists, rim joists, screws |
 | `/guides/[slug]/` | Guide template; articles are MDX files in `src/content/guides/` |
 | `/about/` `/contact/` `/privacy/` `/terms/` `/methodology/` | Content pages |

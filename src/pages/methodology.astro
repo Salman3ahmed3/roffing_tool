@@ -91,6 +91,18 @@ import { SITE } from '../config/site';
     <li>Bag yield of 0.0075 ft³ per lb matches common published yields (0.60 ft³ per 80 lb bag). Metric bags use the same ratio.</li>
   </ul>
 
+  <h2 id="fence-cost">Fence cost</h2>
+  <div class="code-block">
+    materials = ((quantity × price) + other) × (1 + extra %)<br />
+    total = (materials + gates) × (1 + tax %) + length × (labor + removal)<br />
+    cost per foot = total ÷ length
+  </div>
+  <ul>
+    <li>Every price is entered by the user. We do not supply, estimate or store prices.</li>
+    <li>Quantities use the fence formulas above, with 10″ × 30″ holes, 6″ of gravel and 80 lb bags.</li>
+    <li>If a price is missing, the total is marked as incomplete.</li>
+  </ul>
+
   <h2 id="deck">Deck</h2>
   <div class="code-block">
     rows = ⌈(depth + gap) ÷ (board width + gap)⌉<br />

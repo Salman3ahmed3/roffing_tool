@@ -76,6 +76,13 @@ export const TOOLS: NavTool[] = [
     trade: 'Outdoor',
   },
   {
+    name: 'Fence Cost',
+    href: '/fence-cost-calculator/',
+    desc: 'Total and per-foot cost from your own local prices.',
+    icon: 'M12 3v18 M17 7c-1-1.5-3-2-5-2-3 0-5 1.2-5 3.3C7 13 17 10.5 17 15.5 17 18 15 19 12 19c-2.5 0-4.5-.8-5.5-2.5',
+    trade: 'Outdoor',
+  },
+  {
     name: 'Deck',
     href: '/deck-calculator/',
     desc: 'Boards, joists and screws for a rectangular deck.',
@@ -105,5 +112,6 @@ export const CHART_LINKS = [
   { name: 'Shingle bundles by roof size', href: '/roofing-calculator/#size-h' },
   { name: 'Fence post depth', href: '/fence-calculator/#depth-h' },
   { name: 'Fence materials by length', href: '/fence-calculator/#length-h' },
+  { name: 'Fence cost per foot chart', href: '/fence-cost-calculator/#perfoot-h' },
   { name: 'Deck boards by deck size', href: '/deck-calculator/#size-h' },
 ];

@@ -31,7 +31,7 @@ export interface ListTextOptions {
 }
 
 /** Units that are amounts of something rather than a count of pieces. */
-const MEASURED_UNITS = new Set(['ft³', 'm³', 'yd³', 'rolls', 'sq ft', 'm²', 'lin ft']);
+const MEASURED_UNITS = new Set(['ft³', 'm³', 'yd³', 'rolls', 'sq ft', 'm²', 'lin ft', 'ft', 'm']);
 
 /** "14 × Posts, 4×4" for counts; "3.8 ft³ Gravel for post holes" for measured amounts. */
 export function listItemLine(it: ListItem, box = '☐ '): string {

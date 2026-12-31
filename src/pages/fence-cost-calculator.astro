@@ -1,0 +1,197 @@
+---
+import ToolPageLayout from '../layouts/ToolPageLayout.astro';
+import CalcTool from '../components/tools/CalcTool.astro';
+import ToolField from '../components/tools/ToolField.astro';
+import ToolSeg from '../components/tools/ToolSeg.astro';
+import ToolStep from '../components/tools/ToolStep.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { FENCE_COST_DEFAULTS as D } from '../lib/tools/fence-cost-tool';
+import type { Faq } from '../lib/seo';
+
+const path = '/fence-cost-calculator/';
+const faqs: Faq[] = [
+  {
+    q: 'How do I calculate the cost of a fence?',
+    a: 'Count the posts, rails, pickets or panels and concrete for your length, multiply each by its price, and add about 10% for waste. Then add gates, tax and labor. The calculator counts the materials and does the maths once you enter your prices.',
+  },
+  {
+    q: 'How do I work out fence cost per foot?',
+    a: 'Divide the total cost by the fence length. A 100 ft fence that costs $2,000 in total is $20 per foot. Check whether a quoted price per foot includes gates, removal of the old fence and tax.',
+  },
+  {
+    q: 'Why are the prices blank?',
+    a: 'Lumber, vinyl, steel and labor prices change often and vary by area, so an average could be far off for you. Use prices from your local store or a contractor’s quote to get a figure you can rely on.',
+  },
+  {
+    q: 'Can I use this for a vinyl or aluminum fence?',
+    a: 'Yes. Choose Panels, set the post spacing to the panel width, and enter the price of one panel and one post. Add caps, brackets and trim under Other materials.',
+  },
+  {
+    q: 'How do I estimate chain link fence cost?',
+    a: 'Choose Chain link and enter the price per foot for the fabric and the top rail, plus the price of one post. If the fabric is sold by the roll, divide the roll price by its length. Add ties, tension bars, bands and caps under Other materials.',
+  },
+  {
+    q: 'How do I compare fence quotes from contractors?',
+    a: 'Ask each contractor for the same length, height, material and number of gates, and for labor and materials to be listed separately. Then enter each quote here and compare the cost per foot. Also ask about permits, removal and warranty.',
+  },
+  {
+    q: 'How many feet of fence do I need for an acre?',
+    a: 'A square acre is about 209 ft on each side, so it takes about 835 ft of fence. A long, narrow acre has a bigger perimeter and needs more.',
+  },
+];
+const lengths = [50, 100, 150, 200, 300];
+const rates = [10, 20, 30, 40, 50];
+---
+
+<ToolPageLayout
+  title="Fence Cost Calculator: Wood, Vinyl & Chain Link"
+  name="Fence Cost Calculator"
+  description="Free fence cost calculator for wood, vinyl and chain link. Enter your length and local prices to get total cost, cost per foot, materials and labor."
+  lede="Total cost, cost per foot, materials and labor for a wood, vinyl, metal or chain link fence, using your own local prices."
+  path={path}
+  trade="Outdoor"
+  faqs={faqs}
+>
+  <Fragment slot="tool">
+    <CalcTool
+      spec="fencecost"
+      label="Fence cost calculator"
+      results={[
+        { key: 'total', label: 'Total cost' },
+        { key: 'per', label: 'Cost per length' },
+        { key: 'materials', label: 'Materials' },
+        { key: 'labor', label: 'Labor' },
+      ]}
+      listNote="Line costs are before the extra materials allowance and tax. Permits, stain, paint and site clearing are not included."
+    >
+      <ToolStep tool="fencecost" n={1} title="Your fence" hint="Measure the total run, leaving out gate openings." units={D.u}>
+        <ToolSeg
+          name="type"
+          legend="Fence type"
+          value={D.type}
+          options={[{ value: 'wood', label: 'Wood' }, { value: 'panel', label: 'Panels' }, { value: 'chain', label: 'Chain link' }]}
+          wide
+        />
+        <ToolField name="len" label="Fence length" hint="total run" suffix="ft" suffixMet="m" value={D.len} />
+        <ToolField name="space" label="Post spacing" hint="or panel width" suffix="ft" suffixMet="m" value={D.space} />
+        <ToolField name="corners" label="Corners" suffix="corners" value={D.corners} />
+        <ToolField name="gates" label="Gates" suffix="gates" value={D.gates} />
+        <ToolSeg
+          name="rails"
+          legend="Rails per section"
+          value={D.rails}
+          options={[{ value: '2', label: '2' }, { value: '3', label: '3' }, { value: '4', label: '4' }]}
+          showWhen="type=wood"
+        />
+        <ToolField name="pw" label="Picket width" suffix="in" suffixMet="cm" value={D.pw} showWhen="type=wood" />
+      </ToolStep>
+      <ToolStep tool="fencecost" n={2} title="Material prices" hint="Use prices from your local store. Enter 0 for anything you already have.">
+        <ToolField name="ppost" label="Post" suffix="$ each" value={D.ppost} />
+        <ToolField name="prail" label="Rail" suffix="$ each" value={D.prail} showWhen="type=wood" />
+        <ToolField name="ppick" label="Picket" suffix="$ each" value={D.ppick} showWhen="type=wood" />
+        <ToolField name="ppanel" label="Panel" suffix="$ each" value={D.ppanel} showWhen="type=panel" initiallyHidden />
+        <ToolField name="pfab" label="Chain link fabric" suffix="$ / ft" suffixMet="$ / m" value={D.pfab} showWhen="type=chain" initiallyHidden />
+        <ToolField name="ptop" label="Top rail" suffix="$ / ft" suffixMet="$ / m" value={D.ptop} showWhen="type=chain" initiallyHidden />
+        <ToolField name="pbag" label="Concrete" hint="80 lb bag" suffix="$ / bag" value={D.pbag} />
+        <ToolField name="pgate" label="Gate" hint="with hardware" suffix="$ each" value={D.pgate} />
+        <ToolField name="other" label="Other materials" hint="screws, caps" suffix="$ total" value={D.other} />
+        <ToolSeg name="extra" legend="Extra for waste" value={D.extra} options={['0', '5', '10', '15'].map((v) => ({ value: v, label: `${v}%` }))} />
+        <ToolField name="tax" label="Sales tax" hint="on materials" suffix="%" value={D.tax} />
+      </ToolStep>
+      <ToolStep tool="fencecost" n={3} title="Labor" hint="Leave blank if you are building it yourself.">
+        <ToolField name="labor" label="Installation" suffix="$ / ft" suffixMet="$ / m" value={D.labor} />
+        <ToolField name="removal" label="Old fence removal" suffix="$ / ft" suffixMet="$ / m" value={D.removal} />
+      </ToolStep>
+      <p slot="help" class="tool-help small muted">
+        Only need quantities, or using a different hole size? Use the <a href="/fence-calculator/">wood fence calculator</a>.
+      </p>
+    </CalcTool>
+  </Fragment>
+
+  <section class="section" aria-labelledby="how-h">
+    <h2 id="how-h">How to calculate fence cost</h2>
+    <p class="prose">
+      The calculator counts the materials for your length, multiplies each by your price, adds an allowance for waste,
+      then adds gates, tax and labor.
+    </p>
+    <div class="code-block">
+      posts = ⌈length ÷ post spacing⌉ + 1 + corners<br />
+      wood = posts + rails + pickets + concrete<br />
+      panels = posts + one panel per section + concrete<br />
+      chain link = posts + fabric and top rail by length + concrete<br />
+      materials = ((quantity × price) + other) × (1 + extra %)<br />
+      total = (materials + gates) × (1 + tax %) + length × (labor + removal)<br />
+      cost per foot = total ÷ length
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="perfoot-h">
+    <h2 id="perfoot-h">Fence cost per foot chart</h2>
+    <p class="prose">
+      Turn a quoted price per foot into a total. These are simple multiples to help you compare quotes, not average or
+      expected prices.
+    </p>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Total fence cost by length and price per foot</caption>
+        <thead><tr><th scope="col">Length</th>{rates.map((r) => <th scope="col">${r}/ft</th>)}</tr></thead>
+        <tbody>
+          {lengths.map((l) => (
+            <tr><th scope="row">{l} ft</th>{rates.map((r) => <td>${(l * r).toLocaleString('en-US')}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <AdSlot placement="inContent" class="ad-gap" />
+
+  <section class="section" aria-labelledby="ex-h">
+    <h2 id="ex-h">Worked example</h2>
+    <p class="prose">
+      A 100 ft wood fence with posts every 8 ft. The prices are round numbers chosen to show the maths, not real prices:
+      $10 posts, $5 rails, $2 pickets, $5 bags of concrete and $10 per foot for labor.
+    </p>
+    <div class="code-block">
+      posts 14 × $10 = $140 · rails 39 × $5 = $195<br />
+      pickets 219 × $2 = $438 · concrete 22 × $5 = $110<br />
+      materials = $883 × 1.10 = <b>$971.30</b><br />
+      labor = 100 × $10 = <b>$1,000</b><br />
+      total = <b class="accent">$1,971.30</b> · $19.71 per foot
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="assume-h">
+    <h2 id="assume-h">Assumptions</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Assumptions used by the fence cost calculator</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Assumption</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Prices</th><td>Only the prices you enter. Nothing is estimated for you.</td></tr>
+          <tr><th scope="row">Concrete</th><td>10″ × 30″ holes with 6″ of gravel, filled with 80 lb bags.</td></tr>
+          <tr><th scope="row">Pickets</th><td>Side by side with no gap.</td></tr>
+          <tr><th scope="row">Extra for waste</th><td>Added to materials, not to gates or labor.</td></tr>
+          <tr><th scope="row">Not included</th><td>Permits, surveys, stain, paint, site clearing, slopes or rock.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section slot="after-faq" class="section two-col" aria-labelledby="src-h">
+    <div class="col">
+      <h2 class="h-sm" id="src-h">Sources</h2>
+      <ol class="sources">
+        <li>All prices come from you. Quantities use the same formulas as the <a href="/fence-calculator/">wood fence calculator</a>.</li>
+        <li>Concrete mix manufacturers’ published bag yields (yield is printed on each bag).</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h2 class="h-sm">Testing</h2>
+      <p class="muted small">
+        Formulas are shown on this page and covered by automated tests.{' '}
+        <a href="/methodology/">Methodology</a>
+      </p>
+    </div>
+  </section>
+</ToolPageLayout>
