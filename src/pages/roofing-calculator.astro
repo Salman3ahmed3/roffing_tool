@@ -10,6 +10,8 @@ import QuoteCta from '../components/tools/QuoteCta.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { RECOMMENDED_WASTE, ROOFING_DEFAULTS as D, WASTE_OPTIONS } from '../lib/tools/roofing-tool';
 import { UNDERLAYMENT_OPTIONS } from '../lib/calc/roofing';
+import { roofingMaterials } from '../lib/calc/roofing';
+import { fmt } from '../lib/format';
 import type { Faq } from '../lib/seo';
 
 const path = '/roofing-calculator/';
@@ -17,6 +19,18 @@ const faqs: Faq[] = [
   {
     q: 'How many bundles of shingles are in a square?',
     a: 'Most asphalt shingles are packed three bundles to a square, and a square covers 100 sq ft of roof. Some heavier designer shingles use four or five bundles per square, so check the coverage printed on the wrapper.',
+  },
+  {
+    q: 'How much roof do 3 bundles of shingles cover?',
+    a: 'About 100 sq ft, which is one roofing square. That makes one bundle about 33 sq ft. Coverage varies by product, so check the wrapper.',
+  },
+  {
+    q: 'How many bundles of shingles do I need for a 24×24 garage?',
+    a: 'About 22 bundles for a 24 × 24 ft footprint at 6/12 with 10% waste: 576 sq ft × 1.118 × 1.10 = 708 sq ft, or 7.1 squares. Measure to the outside of the overhangs, since they add to the footprint.',
+  },
+  {
+    q: 'Can you put two layers of shingles on a roof?',
+    a: 'Often, but never a third. The International Residential Code (Section R908.3) does not allow new roofing over a roof that already has two layers, or over one that is water-soaked or badly deteriorated. Some local codes and shingle warranties are stricter, so check first.',
   },
   {
     q: 'How much waste should I add?',
@@ -35,6 +49,12 @@ const faqs: Faq[] = [
     a: 'Drip edge runs along the eaves and the rakes (the sloped gable edges). Pieces are 10 ft long and adjacent pieces must overlap at least 2 inches, so each piece covers about 9 ft 10 in. On a hip roof every edge is an eave.',
   },
 ];
+
+/** Bundles by sloped roof area at 10% waste, from the same formula as the calculator. */
+const byArea = [1000, 1200, 1500, 2000, 2500, 3000].map((area) => ({
+  area,
+  ...roofingMaterials({ measureBy: 'area', roofAreaSqFt: area, pitch: 6, wastePct: 10, shape: 'gable', underlaymentSqFtPerRoll: 1000 }),
+}));
 ---
 
 <ToolPageLayout
@@ -133,6 +153,22 @@ const faqs: Faq[] = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="size-h">
+    <h2 id="size-h">Bundles of shingles by roof size</h2>
+    <p class="prose">For the sloped roof area, not the floor area, with 10% waste and three bundles per square.</p>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Roofing squares and shingle bundles by roof area, including 10% waste</caption>
+        <thead><tr><th scope="col">Roof area</th><th scope="col">Squares to order</th><th scope="col">Bundles</th></tr></thead>
+        <tbody>
+          {byArea.map((r) => (
+            <tr><th scope="row">{fmt(r.area)} sq ft</th><td>{fmt(r.squares, 1)}</td><td>{r.bundles}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="assume-h">
     <h2 id="assume-h">Assumptions</h2>
     <div class="table-wrap">
@@ -169,7 +205,7 @@ const faqs: Faq[] = [
     <div class="col">
       <h2 class="h-sm" id="src-h">Sources</h2>
       <ol class="sources">
-        <li>International Code Council, International Residential Code, Sections R905.1.1 (underlayment), R905.2.2 (slope) and R905.2.8.5 (drip edge).</li>
+        <li>International Code Council, International Residential Code, Sections R905.1.1 (underlayment), R905.2.2 (slope), R905.2.8.5 (drip edge) and R908.3 (reroofing).</li>
         <li>National Roofing Contractors Association, The NRCA Roofing Manual: Steep-slope Roof Systems.</li>
         <li>Manufacturer installation instructions and package coverage for the product you buy.</li>
       </ol>
