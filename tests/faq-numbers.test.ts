@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { CHART_LINKS } from '../src/config/site';
 import { describe, expect, it } from 'vitest';
 import { angleFromRatio, pitchFromRatio, ratioFromAngle } from '../src/lib/calc/pitch';
 import { deckMaterials } from '../src/lib/calc/deck';
@@ -17,6 +19,15 @@ describe('numbers quoted in FAQs', () => {
   });
   it('200 ft fence needs 26 posts', () => {
     expect(evaluateFence({ ...FENCE_DEFAULTS, len: '200' }).results?.posts.value).toBe('26');
+  });
+  it('board-on-board: 5½ in boards, 3½ in spaces, 134 per layer per 100 ft', () => {
+    expect(evaluateFence({ ...FENCE_DEFAULTS, len: '100', gap: '3.5' }).results?.pickets.value).toBe('134');
+  });
+  it('footer chart links point to real heading ids', () => {
+    for (const { href } of CHART_LINKS) {
+      const [path, id] = href.split('#');
+      expect(readFileSync(`src/pages${path.replace(/\/$/, '')}.astro`, 'utf8')).toContain(`<h2 id="${id}"`);
+    }
   });
   it('deck size table', () => {
     const boards = (l: number, d: number) =>

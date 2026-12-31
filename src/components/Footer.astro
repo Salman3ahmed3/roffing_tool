@@ -1,5 +1,5 @@
 ---
-import { SITE, TOOLS, COMPANY_LINKS, GUIDE_LINKS } from '../config/site';
+import { SITE, TOOLS, CHART_LINKS, COMPANY_LINKS, GUIDE_LINKS } from '../config/site';
 const year = new Date().getFullYear();
 ---
 
@@ -10,9 +10,13 @@ const year = new Date().getFullYear();
         <b class="name">{SITE.brand}</b>
         <p>{SITE.tagline}</p>
       </div>
-      <nav aria-label="Tools">
-        <h2>Tools</h2>
-        <ul>{TOOLS.map((t) => <li><a href={t.href}>{t.name}</a></li>)}</ul>
+      <nav aria-label="Calculators">
+        <h2>Calculators</h2>
+        <ul>{TOOLS.map((t) => <li><a href={t.href}>{t.name} Calculator</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Charts and tables">
+        <h2>Charts &amp; tables</h2>
+        <ul>{CHART_LINKS.map((c) => <li><a href={c.href}>{c.name}</a></li>)}</ul>
       </nav>
       <nav aria-label="Guides">
         <h2>Guides</h2>
@@ -29,7 +33,7 @@ const year = new Date().getFullYear();
       </nav>
     </div>
     <p class="legal">
-      © {year} {SITE.brand}. Estimates for planning only. Confirm quantities with your supplier and local building code.
+      © {year} {SITE.brand}. All rights reserved. Estimates for planning only. Confirm quantities with your supplier and local building code.
     </p>
   </div>
 </footer>
@@ -99,6 +103,8 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
     min-height: 32px;
+    padding: 4px 0;
+    line-height: 1.35;
     color: var(--color-neutral-300);
     text-decoration: none;
   }
@@ -133,8 +139,13 @@ const year = new Date().getFullYear();
       padding-top: 56px;
     }
     .cols {
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: var(--gutter);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-8) var(--gutter);
+    }
+  }
+  @media (min-width: 1100px) {
+    .cols {
+      grid-template-columns: 1.5fr 1.5fr 1.4fr 1.4fr 0.8fr;
     }
     .about {
       grid-column: auto;

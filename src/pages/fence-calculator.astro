@@ -6,6 +6,8 @@ import ToolSeg from '../components/tools/ToolSeg.astro';
 import ToolStep from '../components/tools/ToolStep.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { FENCE_DEFAULTS as D } from '../lib/tools/fence-tool';
+import { fenceMaterials } from '../lib/calc/fence';
+import { fmt } from '../lib/format';
 import type { Faq } from '../lib/seo';
 
 const path = '/fence-calculator/';
@@ -39,16 +41,48 @@ const faqs: Faq[] = [
     a: 'Divide the section length by the picket width plus the gap. With 5½″ pickets and no gap, 96″ ÷ 5.5″ = 17.5, so you need 18 pickets per 8 ft section.',
   },
   {
+    q: 'How do I measure linear feet for a fence?',
+    a: 'Measure along the ground where the fence will stand, one straight side at a time, and add the sides together. A yard fenced on three sides of 50, 80 and 50 ft needs 180 linear feet. Subtract the gate openings.',
+  },
+  {
+    q: 'How many pickets do I need for a board-on-board or shadowbox fence?',
+    a: 'Enter the space between boards in one layer as the gap, then double the picket count. With 5½″ boards and 3½″ spaces, each cover board overlaps by 1″ on both sides: 100 ft needs 134 pickets per layer, or 268 in total.',
+  },
+  {
+    q: 'How much stain do I need for a fence?',
+    a: 'Multiply the fence length by its height, then by 2 for both sides. A 100 ft fence that is 6 ft tall has 1,200 sq ft. Divide by the coverage printed on the can to get the gallons for one coat. Rough or new wood soaks up more, so allow extra.',
+  },
+  {
     q: 'Does the calculator include gates?',
     a: 'No. Gates need their own posts, hinges and latch hardware. Leave the gate openings out of the fence length and add each gate separately.',
   },
 ];
+
+/** Straight fence, default layout, from the same formula as the calculator. */
+const byLength = [50, 100, 150, 200, 300].map((len) => ({
+  len,
+  ...fenceMaterials({
+    lengthFt: len,
+    postSpacingFt: 8,
+    railsPerSection: 3,
+    picketWidthIn: 5.5,
+    picketGapIn: 0,
+    corners: 0,
+    holeDiameterIn: 10,
+    holeDepthIn: 30,
+    gravelIn: 6,
+    postWidthIn: 3.5,
+    bagLb: 80,
+  }),
+}));
+/** One-third rule: a third of the post is buried, so depth is half the height above ground. */
+const depths = [4, 5, 6, 8].map((h) => ({ h, depth: h / 2, total: h * 1.5 }));
 ---
 
 <ToolPageLayout
-  title="Fence Calculator: Posts, Rails, Pickets & Concrete"
-  name="Fence Calculator"
-  description="Free fence calculator. Work out fence posts, rails, pickets and bags of concrete for any fence length, post spacing and hole size, in feet or metric."
+  title="Wood Fence Calculator: Posts, Pickets & Concrete"
+  name="Wood Fence Calculator"
+  description="Free wood fence calculator. Get the number of fence posts, rails, pickets and bags of concrete for any length, post spacing and hole size, in feet or metric."
   lede="Posts, rails, pickets and bags of concrete for any fence length, with your post spacing and hole size."
   path={path}
   trade="Outdoor"
@@ -117,6 +151,43 @@ const faqs: Faq[] = [
       pickets = ⌈length ÷ (picket width + gap)⌉<br />
       concrete per post = (π × (Ø ÷ 2)² − post²) × (depth − gravel)<br />
       bags = ⌈posts × concrete per post ÷ bag yield⌉
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="length-h">
+    <h2 id="length-h">Fence materials by length</h2>
+    <p class="prose">
+      For a straight wood fence with posts every 8 ft, 3 rails, 5½″ pickets with no gap, and 10″ × 30″ holes with 6″ of
+      gravel. Bags are 80 lb.
+    </p>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Fence posts, rails, pickets and concrete bags by fence length</caption>
+        <thead>
+          <tr><th scope="col">Length</th><th scope="col">Posts</th><th scope="col">Rails</th><th scope="col">Pickets</th><th scope="col">Concrete</th></tr>
+        </thead>
+        <tbody>
+          {byLength.map((r) => (
+            <tr><th scope="row">{r.len} ft</th><td>{r.posts}</td><td>{r.rails}</td><td>{fmt(r.pickets)}</td><td>{r.bags} bags</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="depth-h">
+    <h2 id="depth-h">Fence post depth</h2>
+    <p class="prose">
+      Using the one-third rule. Go deeper where the frost line or your local code requires it.
+    </p>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Fence post depth and total post length by height above ground</caption>
+        <thead><tr><th scope="col">Post above ground</th><th scope="col">Depth in ground</th><th scope="col">Total post length</th></tr></thead>
+        <tbody>
+          {depths.map((r) => <tr><th scope="row">{r.h} ft</th><td>{r.depth} ft</td><td>{r.total} ft</td></tr>)}
+        </tbody>
+      </table>
     </div>
   </section>
 

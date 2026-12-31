@@ -94,6 +94,16 @@ export const COMPANY_LINKS = [
 ];
 
 export const GUIDE_LINKS = [
-  { name: 'Measuring roof pitch', href: '/guides/how-to-measure-roof-pitch/' },
-  { name: 'Minimum roof slope', href: '/guides/minimum-roof-slope/' },
+  { name: 'How to measure roof pitch', href: '/guides/how-to-measure-roof-pitch/' },
+  { name: 'Minimum roof slope by material', href: '/guides/minimum-roof-slope/' },
+];
+
+/** Footer shortcuts to the most useful charts. Each points to a heading id; a test checks they exist. */
+export const CHART_LINKS = [
+  { name: 'Roof pitch to degrees chart', href: '/roof-pitch-calculator/#chart-h' },
+  { name: 'Rafter length table', href: '/rafter-length-calculator/#chart-h' },
+  { name: 'Shingle bundles by roof size', href: '/roofing-calculator/#size-h' },
+  { name: 'Fence post depth', href: '/fence-calculator/#depth-h' },
+  { name: 'Fence materials by length', href: '/fence-calculator/#length-h' },
+  { name: 'Deck boards by deck size', href: '/deck-calculator/#size-h' },
 ];
