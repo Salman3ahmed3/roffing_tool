@@ -23,6 +23,18 @@ const faqs: Faq[] = [
     a: 'Lumber, vinyl, steel and labor prices change often and vary by area, so an average could be far off for you. Use prices from your local store or a contractor’s quote to get a figure you can rely on.',
   },
   {
+    q: 'How do I estimate the cost of a privacy fence?',
+    a: 'For a wood privacy fence, choose Wood, keep 3 rails for a 6 ft fence, and enter the price of a full-height picket. For a vinyl privacy fence, choose Panels. A taller fence costs more per foot because the posts and boards are longer.',
+  },
+  {
+    q: 'How do I work out fence installation cost?',
+    a: 'Enter your material prices, then add the installer’s labor rate per foot under Installation. If a contractor gives one price that includes materials, divide it by the fence length to get the cost per foot and compare it with your own estimate.',
+  },
+  {
+    q: 'How do I estimate fence replacement cost?',
+    a: 'Price the new fence as usual, then add a rate per foot under Old fence removal. Ask whether that rate includes taking out old concrete footings and hauling everything away.',
+  },
+  {
     q: 'Can I use this for a vinyl or aluminum fence?',
     a: 'Yes. Choose Panels, set the post spacing to the panel width, and enter the price of one panel and one post. Add caps, brackets and trim under Other materials.',
   },
@@ -46,7 +58,7 @@ const rates = [10, 20, 30, 40, 50];
 <ToolPageLayout
   title="Fence Cost Calculator: Wood, Vinyl & Chain Link"
   name="Fence Cost Calculator"
-  description="Free fence cost calculator for wood, vinyl and chain link. Enter your length and local prices to get total cost, cost per foot, materials and labor."
+  description="Free fence cost calculator and estimator for wood, vinyl and chain link. Use your local prices to get installation cost, materials and cost per foot."
   lede="Total cost, cost per foot, materials and labor for a wood, vinyl, metal or chain link fence, using your own local prices."
   path={path}
   trade="Outdoor"
@@ -122,6 +134,23 @@ const rates = [10, 20, 30, 40, 50];
       materials = ((quantity × price) + other) × (1 + extra %)<br />
       total = (materials + gates) × (1 + tax %) + length × (labor + removal)<br />
       cost per foot = total ÷ length
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="types-h">
+    <h2 id="types-h">What to enter for each fence type</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Which options and prices to use for common fence types</caption>
+        <thead><tr><th scope="col">Fence</th><th scope="col">Choose</th><th scope="col">Prices you need</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wood privacy fence</th><td>Wood</td><td>Post, rail, picket, concrete</td></tr>
+          <tr><th scope="row">Vinyl or PVC fence</th><td>Panels</td><td>Post, panel, concrete; caps under Other</td></tr>
+          <tr><th scope="row">Aluminum or metal fence</th><td>Panels</td><td>Post, panel, concrete; brackets under Other</td></tr>
+          <tr><th scope="row">Chain link fence</th><td>Chain link</td><td>Post, fabric and top rail per foot, concrete; fittings under Other</td></tr>
+          <tr><th scope="row">Split rail fence</th><td>Wood</td><td>Post and rail; enter 0 for pickets, and for concrete if posts are set in soil</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
