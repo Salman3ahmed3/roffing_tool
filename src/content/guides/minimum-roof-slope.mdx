@@ -1,0 +1,136 @@
+---
+title: Minimum roof slope by material
+seoTitle: "Minimum Roof Slope: Metal, Shingle & Flat"
+description: Minimum roof slope for metal, asphalt shingle, tile, slate and flat roofs, with a chart in x/12, degrees and percent, plus rules for sheds and low slopes.
+lede: The minimum slope for a metal roof is 3/12 for lapped panels without sealant, 1/2:12 with lap sealant and 1/4:12 for standing seam. Asphalt shingles need at least 2/12, and flat roof membranes need 1/4:12.
+category: Roofing
+published: 2026-12-31
+updated: 2026-12-31
+tool: /roof-pitch-calculator/
+sources:
+  - International Code Council, International Residential Code, Section R905 (requirements for roof coverings).
+  - City of Seattle, 2021 Seattle Residential Code, Chapter 9 (a locally adopted version of the IRC).
+  - National Roofing Contractors Association, Professional Roofing magazine, “Roof slope guidelines”.
+faqs:
+  - q: What is the lowest slope for a metal roof?
+    a: 1/4:12, which is about 1.2 degrees, and only for standing seam systems rated for it. Lapped panels need 1/2:12 with lap sealant or 3/12 without.
+  - q: What is the minimum slope for a metal roof in degrees?
+    a: About 14 degrees (3/12) for lapped panels without sealant, 2.4 degrees (1/2:12) with lap sealant and 1.2 degrees (1/4:12) for standing seam.
+  - q: Can you put shingles on a 2/12 roof?
+    a: Yes. 2/12 is the lowest slope the code allows for asphalt shingles. Two layers of underlayment are required from 2/12 up to 4/12.
+  - q: Can you put a metal roof on a 1/12 slope?
+    a: Yes, with standing seam panels or with lapped panels that have sealant in the laps, if the manufacturer approves that slope. Lapped panels without sealant need 3/12.
+  - q: What is the minimum slope for a flat roof in degrees?
+    a: About 1.2 degrees, which is 1/4 inch per foot or roughly 2 percent.
+---
+import PitchMini from '../../components/tools/PitchMini.astro';
+import AdSlot from '../../components/AdSlot.astro';
+
+Your local code or the product’s installation instructions can require more. When they differ, follow the steeper number. The figures below come from the International Residential Code (IRC), the model code most US states base their house rules on.
+
+## Minimum roof slope chart
+
+Slope is written as inches of rise for every 12 inches of horizontal run. A 3/12 roof rises 3 inches over each foot.
+
+<div class="table-wrap">
+<table class="table">
+  <caption class="sr-only">Minimum roof slope by roofing material, from IRC Section R905</caption>
+  <thead>
+    <tr><th scope="col">Roofing material</th><th scope="col">Minimum slope</th><th scope="col">Angle</th><th scope="col">Percent</th><th scope="col">IRC section</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Standing seam metal</th><td>1/4:12</td><td>1.19°</td><td>2.1%</td><td>R905.10.2</td></tr>
+    <tr><th scope="row">Lapped metal panels, with lap sealant</th><td>1/2:12</td><td>2.39°</td><td>4.2%</td><td>R905.10.2</td></tr>
+    <tr><th scope="row">Lapped metal panels, no lap sealant</th><td>3/12</td><td>14.04°</td><td>25.0%</td><td>R905.10.2</td></tr>
+    <tr><th scope="row">Metal shingles</th><td>3/12</td><td>14.04°</td><td>25.0%</td><td>R905.4.2</td></tr>
+    <tr><th scope="row">Asphalt shingles, double underlayment</th><td>2/12</td><td>9.46°</td><td>16.7%</td><td>R905.2.2</td></tr>
+    <tr><th scope="row">Asphalt shingles, standard underlayment</th><td>4/12</td><td>18.43°</td><td>33.3%</td><td>R905.1.1</td></tr>
+    <tr><th scope="row">Clay or concrete tile, double underlayment</th><td>2.5/12</td><td>11.77°</td><td>20.8%</td><td>R905.3.2</td></tr>
+    <tr><th scope="row">Wood shingles and shakes</th><td>3/12</td><td>14.04°</td><td>25.0%</td><td>R905.7.2, R905.8.2</td></tr>
+    <tr><th scope="row">Slate</th><td>4/12</td><td>18.43°</td><td>33.3%</td><td>R905.6.2</td></tr>
+    <tr><th scope="row">Asphalt roll roofing (mineral-surfaced)</th><td>1/12</td><td>4.76°</td><td>8.3%</td><td>R905.5.2</td></tr>
+    <tr><th scope="row">Modified bitumen</th><td>1/4:12</td><td>1.19°</td><td>2.1%</td><td>R905.11.1</td></tr>
+    <tr><th scope="row">Single-ply membrane (EPDM, TPO, PVC)</th><td>1/4:12</td><td>1.19°</td><td>2.1%</td><td>R905.12.1, R905.13.1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure class="fig">
+  <div class="fig-art blueprint">
+    <svg width="320" height="150" viewBox="0 0 320 150" aria-hidden="true" style={{ color: 'var(--color-accent)' }}>
+      <line x1="20" y1="125" x2="250" y2="125" stroke-width="1.5" stroke-dasharray="4 3" style={{ stroke: 'var(--color-text)' }} />
+      <line x1="20" y1="125" x2="250" y2="120.2" stroke="currentColor" stroke-width="2.5" />
+      <line x1="20" y1="125" x2="250" y2="67.5" stroke="currentColor" stroke-width="2.5" />
+      <line x1="20" y1="125" x2="250" y2="48.3" stroke="currentColor" stroke-width="2.5" />
+      <text x="258" y="122" font-size="13" font-weight="600" fill="currentColor">1/4:12</text>
+      <text x="258" y="74" font-size="13" font-weight="600" fill="currentColor">3/12</text>
+      <text x="258" y="50" font-size="13" font-weight="600" fill="currentColor">4/12</text>
+      <text x="135" y="143" text-anchor="middle" font-size="13" style={{ fill: 'var(--color-text)' }}>12″ run</text>
+    </svg>
+  </div>
+  <figcaption>Fig. 1 · Three common minimums to scale: standing seam metal (1/4:12), lapped metal without sealant (3/12) and slate (4/12).</figcaption>
+</figure>
+
+Don’t know your slope yet? See [how to measure roof pitch](/guides/how-to-measure-roof-pitch/) with a level and tape, then enter the rise and run here.
+
+<PitchMini variant="inline" id="slope-pm" />
+
+## Minimum slope for a metal roof
+
+For metal, the limit depends on how the panels join, because the seams are where water gets in.
+
+- **Standing seam: 1/4:12.** The seams stand above the surface where water runs, so these systems can go lowest. Not every standing seam panel is rated for 1/4:12, so check the one you are buying.
+- **Lapped panels with lap sealant: 1/2:12.** Sealant in the overlaps lets the code allow a lower slope.
+- **Lapped panels without sealant: 3/12.** This covers most corrugated and screw-down panels as they are commonly installed on sheds, barns and porches.
+- **Metal shingles: 3/12.**
+
+The National Roofing Contractors Association (NRCA) is more cautious than the code. It recommends at least 1/2:12 for structural metal panels and 3/12 for architectural metal panels.
+
+## Minimum slope for asphalt shingles
+
+Asphalt shingles can go on a roof of 2/12 or steeper. Between 2/12 and 4/12 the code requires two layers of underlayment, because water drains slowly enough to work back under the shingles. From 4/12 up, standard underlayment is enough.
+
+The NRCA recommends 4/12 or steeper for shingles. If your roof is between 2/12 and 4/12, check that the shingle maker’s warranty covers that slope before you buy.
+
+Below 2/12, shingles are not allowed. Use standing seam metal or a flat roof membrane instead.
+
+## Minimum slope for a flat roof
+
+A flat roof still needs to slope. New membrane roofs, including EPDM rubber, TPO, PVC and modified bitumen, need at least 1/4 inch of fall per foot. On a roof 20 feet deep, that is 5 inches from the high side to the low side.
+
+Replacing an existing low-slope roof can be treated differently. The code may accept less than 1/4:12 if the roof has positive drainage, meaning water is gone within 48 hours of rain. Ask your building department before relying on this.
+
+## Minimum slope for a shed or lean-to roof
+
+There is no separate slope for sheds. The roofing material sets the limit. To find how much higher the tall wall must be, multiply the roof’s depth in feet by the rise per foot.
+
+<div class="table-wrap">
+<table class="table">
+  <caption class="sr-only">Height difference needed between the high and low walls</caption>
+  <thead>
+    <tr><th scope="col">Roof depth</th><th scope="col">1/4:12</th><th scope="col">2/12</th><th scope="col">3/12</th><th scope="col">4/12</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">6 ft</th><td>1.5 in</td><td>12 in</td><td>18 in</td><td>24 in</td></tr>
+    <tr><th scope="row">8 ft</th><td>2 in</td><td>16 in</td><td>24 in</td><td>32 in</td></tr>
+    <tr><th scope="row">10 ft</th><td>2.5 in</td><td>20 in</td><td>30 in</td><td>40 in</td></tr>
+    <tr><th scope="row">12 ft</th><td>3 in</td><td>24 in</td><td>36 in</td><td>48 in</td></tr>
+  </tbody>
+</table>
+</div>
+
+For example, a lean-to 8 feet deep with corrugated metal and no lap sealant needs 3/12. That is 8 × 3 = 24 inches of height difference. If the low wall is 7 feet, the high side must be at least 9 feet. The [lean-to and shed roof pitch calculator](/lean-to-roof-calculator/) works this out for your own sizes.
+
+<AdSlot placement="inContent" class="ad-gap" />
+
+## What to do if your roof slope is too low
+
+1. **Measure it again.** Take readings in two or three places, since an old roof may sag.
+2. **Change the material.** Standing seam metal or a membrane is usually simpler than rebuilding the roof.
+3. **Add slope.** Tapered insulation can raise a flat roof, and new framing can raise it further. Framing changes need a structural check and usually a permit.
+
+Installing below the minimum can fail inspection, void the product warranty and let water in at the seams.
+
+## Does snow change the minimum slope?
+
+The slopes above are about draining water. They do not tell you whether the roof can carry snow. That depends on your local ground snow load and the framing, so in snow country have the structure checked against local requirements. Steeper, smoother roofs shed snow more easily, but sliding snow also needs a safe place to land.

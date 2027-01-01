@@ -1,0 +1,264 @@
+---
+import ToolPageLayout from '../layouts/ToolPageLayout.astro';
+import CalcTool from '../components/tools/CalcTool.astro';
+import ToolField from '../components/tools/ToolField.astro';
+import ToolSeg from '../components/tools/ToolSeg.astro';
+import ToolSelect from '../components/tools/ToolSelect.astro';
+import ToolStep from '../components/tools/ToolStep.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { RAFTER_DEFAULTS as D } from '../lib/tools/rafter-tool';
+import { gableRafters, heelCut } from '../lib/calc/rafter';
+import { angleFromRatio } from '../lib/calc/pitch';
+import { inchesToFtIn, trimNum } from '../lib/calc/units';
+import type { Faq } from '../lib/seo';
+
+const path = '/rafter-length-calculator/';
+const faqs: Faq[] = [
+  {
+    q: 'How do I calculate rafter length from pitch?',
+    a: 'Take half the building width, add the overhang and multiply by the rafter multiplier for your pitch. For a 24 ft wide building at 6/12 with a 12 inch overhang: (12 + 1) × 1.118 = 14.53 ft, about 14 ft 6 in, before subtracting for the ridge board.',
+  },
+  {
+    q: 'What angle do I cut rafters for a 6/12 pitch?',
+    a: 'The plumb cuts at the ridge and tail are 26.6° from square, and the seat cut is 63.4°. The plumb cut always equals the roof angle, so a 4/12 roof is 18.4° and a 12/12 roof is 45°.',
+  },
+  {
+    q: 'What is a birdsmouth cut?',
+    a: 'It is the notch that lets a rafter sit flat on the wall. It has a level seat cut that rests on the top plate and a vertical heel cut against the outside of the wall. Your building code limits how deep the notch can be.',
+  },
+  {
+    q: 'How do I calculate roof height?',
+    a: 'Multiply half the building width by the pitch and divide by 12. A 24 ft wide building at 6/12 has a ridge 12 × 6 ÷ 12 = 6 ft above the wall plates. The finished roof is a little higher because of the rafter depth and roofing.',
+  },
+  {
+    q: 'Why subtract half the ridge board?',
+    a: 'Each rafter stops at the face of the ridge board, not at its center. With a 1½ inch ridge board, each rafter’s run is ¾ inch shorter. Enter 0 if your rafters meet without a ridge board.',
+  },
+  {
+    q: 'Does this calculator tell me what size rafters to use?',
+    a: 'No. Rafter size depends on the span, spacing, wood species and grade, and your local snow and wind loads. Use the span tables in your local code, or ask an engineer or your building department.',
+  },
+];
+
+const ftIn = (inches: number) => {
+  const x = inchesToFtIn(inches, 1);
+  return `${x.ft}′ ${trimNum(x.inches, 1)}″`;
+};
+const pitches = [3, 4, 5, 6, 8, 10, 12];
+const widths = [12, 16, 20, 24, 28, 32];
+const chart = widths.map((w) => ({
+  w,
+  cells: pitches.map((p) =>
+    ftIn(gableRafters({ widthIn: w * 12, ratio: p / 12, overhangIn: 0, ridgeIn: 0, boardDepthIn: 0, lengthIn: 12, spacingIn: 12 }).totalIn),
+  ),
+}));
+const cuts = pitches.map((p) => {
+  const a = angleFromRatio(p / 12);
+  return { p, plumb: a.toFixed(1), seat: (90 - a).toFixed(1), heel: trimNum(heelCut(3.5, p / 12), 2) };
+});
+---
+
+<ToolPageLayout
+  title="Rafter Length Calculator: Angles & Roof Height"
+  name="Rafter Length Calculator"
+  description="Free rafter length calculator for gable roofs. Enter building width, pitch and overhang to get rafter length, roof height, plumb and seat cut angles."
+  lede="Rafter length, roof height, cut angles and rafter count for a gable roof, from the building width and pitch."
+  path={path}
+  trade="Roofing"
+  faqs={faqs}
+>
+  <Fragment slot="tool">
+    <CalcTool
+      spec="rafter"
+      label="Rafter length calculator"
+      results={[
+        { key: 'rafter', label: 'Rafter length' },
+        { key: 'height', label: 'Ridge height' },
+        { key: 'cut', label: 'Cut angle' },
+        { key: 'count', label: 'Rafters' },
+      ]}
+      listNote="Rafter board size is your choice and is not checked for strength. Gable overhang framing, ceiling joists, ties, sheathing and fasteners are not included."
+    >
+      <ToolStep tool="rafter" n={1} title="Roof shape" hint="For a gable roof with the ridge in the middle. Use decimals for part feet, e.g. 24.5." units={D.u}>
+        <ToolField name="w" label="Building width" hint="outside of walls" suffix="ft" suffixMet="m" value={D.w} wide />
+        <ToolSeg
+          name="by"
+          legend="What do you know?"
+          value={D.by}
+          options={[{ value: 'pitch', label: 'Pitch' }, { value: 'angle', label: 'Angle' }, { value: 'height', label: 'Ridge height' }]}
+          wide
+        />
+        <ToolField name="pitch" label="Pitch" hint="rise per 12" suffix="/12" value={D.pitch} tag="From Roof Pitch" showWhen="by=pitch" />
+        <ToolField name="angle" label="Roof angle" suffix="°" value={D.angle} showWhen="by=angle" initiallyHidden />
+        <ToolField name="height" label="Ridge height" hint="above walls" suffix="ft" suffixMet="m" value={D.height} showWhen="by=height" initiallyHidden />
+        <ToolField name="oh" label="Overhang" hint="horizontal" suffix="in" suffixMet="cm" value={D.oh} />
+      </ToolStep>
+      <ToolStep tool="rafter" n={2} title="Framing" hint="Used for the ridge deduction, board length and rafter count.">
+        <ToolField name="len" label="Building length" hint="along the ridge" suffix="ft" suffixMet="m" value={D.len} />
+        <ToolField name="ridge" label="Ridge board thickness" hint="0 if none" suffix="in" suffixMet="mm" value={D.ridge} />
+        <ToolSelect
+          name="board"
+          label="Rafter board"
+          value={D.board}
+          options={[
+            { value: '2x4', label: '2×4 (3½ in deep)' },
+            { value: '2x6', label: '2×6 (5½ in deep)' },
+            { value: '2x8', label: '2×8 (7¼ in deep)' },
+            { value: '2x10', label: '2×10 (9¼ in deep)' },
+            { value: '2x12', label: '2×12 (11¼ in deep)' },
+          ]}
+        />
+        <ToolSeg
+          name="sp"
+          legend="Rafter spacing"
+          value={D.sp}
+          options={[
+            { value: '12', label: '12 in', met: '300', labelMet: '300 mm' },
+            { value: '16', label: '16 in', met: '400', labelMet: '400 mm' },
+            { value: '24', label: '24 in', met: '600', labelMet: '600 mm' },
+          ]}
+        />
+      </ToolStep>
+      <p slot="help" class="tool-help small muted">
+        Roof that slopes only one way? Use the <a href="/lean-to-roof-calculator/">lean-to and shed roof calculator</a>.
+      </p>
+    </CalcTool>
+  </Fragment>
+
+  <section class="section" aria-labelledby="how-h">
+    <h2 id="how-h">How to calculate rafter length</h2>
+    <div class="rafter-fig blueprint">
+      <svg viewBox="0 0 400 190" role="img" aria-label="Gable roof showing run, ridge height, rafter length and overhang">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path class="ink" stroke-width="3" d="M30 130 L200 45 L370 130" />
+          <path class="ink" d="M70 110 V165 M330 110 V165" />
+          <path stroke-dasharray="4 3" d="M70 110 H330 M200 45 V110" />
+          <path d="M70 175 H200 M70 170 V180 M200 170 V180 M30 175 H62 M30 170 V180 M62 170 V180" />
+        </g>
+        <g fill="currentColor" font-size="13" font-weight="600">
+          <text x="92" y="66">Rafter</text>
+          <text x="206" y="104">Ridge height</text>
+          <text x="124" y="168">Run</text>
+          <text x="2" y="160">Overhang</text>
+        </g>
+      </svg>
+    </div>
+    <p class="prose">
+      The rafter is the long side of a right triangle. The run is half the building width, and the ridge height comes
+      from the pitch. Multiply the run plus the overhang by the rafter multiplier to get the length along the slope.
+    </p>
+    <div class="code-block">
+      run = (building width − ridge thickness) ÷ 2<br />
+      rafter length = (run + overhang) × √(1 + (pitch ÷ 12)²)<br />
+      ridge height = building width ÷ 2 × pitch ÷ 12<br />
+      plumb cut = atan(pitch ÷ 12) · seat cut = 90° − plumb cut<br />
+      board needed = rafter length + board depth × pitch ÷ 12<br />
+      rafters = 2 × (⌈building length ÷ spacing⌉ + 1)
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="chart-h">
+    <h2 id="chart-h">Rafter length table</h2>
+    <p class="prose">Center of the ridge to the outside of the wall, with no overhang and no ridge deduction.</p>
+    <div class="table-wrap">
+      <table class="table nowrap">
+        <caption class="sr-only">Rafter length by building width and roof pitch</caption>
+        <thead><tr><th scope="col">Width</th>{pitches.map((p) => <th scope="col">{p}/12</th>)}</tr></thead>
+        <tbody>
+          {chart.map((r) => <tr><th scope="row">{r.w} ft</th>{r.cells.map((x) => <td>{x}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <AdSlot placement="inContent" class="ad-gap" />
+
+  <section class="section" aria-labelledby="cuts-h">
+    <h2 id="cuts-h">Rafter cut angles and birdsmouth</h2>
+    <p class="prose">
+      Angles are measured from a square cut. The heel cut is the vertical height of the birdsmouth for a 3½″ seat, the
+      width of a 2×4 wall.
+    </p>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Plumb cut, seat cut and birdsmouth heel height by roof pitch</caption>
+        <thead><tr><th scope="col">Pitch</th><th scope="col">Plumb cut</th><th scope="col">Seat cut</th><th scope="col">Heel cut height</th></tr></thead>
+        <tbody>
+          {cuts.map((r) => <tr><th scope="row">{r.p}/12</th><td>{r.plumb}°</td><td>{r.seat}°</td><td>{r.heel}″</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="prose">
+      A deep notch weakens the rafter. On steep roofs or shallow boards, use a narrower seat and check the notch limit in
+      your local code.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="ex-h">
+    <h2 id="ex-h">Worked example</h2>
+    <p class="prose">A 24 × 24 ft garage at 6/12 with a 12″ overhang, a 1½″ ridge board and 2×6 rafters every 16″:</p>
+    <div class="code-block">
+      run = (288″ − 1.5″) ÷ 2 = 143.25″<br />
+      rafter = (143.25″ + 12″) × 1.118 = <b class="accent">173.6″ (14′ 5.6″)</b><br />
+      board needed = 173.6″ + 5.5″ × 0.5 = 176.3″ → <b>16 ft boards</b><br />
+      ridge height = 12 ft × 6 ÷ 12 = <b>6 ft</b><br />
+      rafters = 2 × (⌈288 ÷ 16⌉ + 1) = <b>38</b>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="assume-h">
+    <h2 id="assume-h">Assumptions</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Assumptions used by the rafter length calculator</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Assumption</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Roof</th><td>Gable roof with a centered ridge and the same pitch on both sides.</td></tr>
+          <tr><th scope="row">Rafter length</th><td>Along the slope, with vertical (plumb) cuts at the ridge and tail.</td></tr>
+          <tr><th scope="row">Ridge height</th><td>From the wall plates to the point where the rafter lines meet. The finished roof is higher.</td></tr>
+          <tr><th scope="row">Not calculated</th><td>Rafter strength, hip and valley rafters, ceiling joists, ties, snow or wind load.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section slot="after-faq" class="section two-col" aria-labelledby="src-h">
+    <div class="col">
+      <h2 class="h-sm" id="src-h">Sources</h2>
+      <ol class="sources">
+        <li>International Code Council, International Residential Code, Section R802 (roof framing), including R802.4.4 for slopes under 3/12.</li>
+        <li>Your local building code for rafter spans, notch limits, snow load and permits.</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h2 class="h-sm">Testing</h2>
+      <p class="muted small">
+        Formulas are shown on this page, based on the cited sources, and covered by automated tests.{' '}
+        <a href="/methodology/">Methodology</a>
+      </p>
+    </div>
+  </section>
+</ToolPageLayout>
+
+<style>
+  .rafter-fig {
+    border: var(--line);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    color: var(--color-accent);
+    display: flex;
+    justify-content: center;
+  }
+  .rafter-fig svg {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    font-family: var(--font-sans);
+  }
+  .rafter-fig .ink {
+    stroke: var(--color-text);
+  }
+  .nowrap td {
+    white-space: nowrap;
+  }
+</style>

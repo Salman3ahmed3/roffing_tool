@@ -1,15 +1,24 @@
 /**
- * Site-wide settings. Bracketed values are placeholders to replace before launch.
+ * Site-wide settings. No placeholders: a test fails the build if "[Something]" reaches a page.
+ *
+ * There is no expert reviewer yet. Don't add reviewer names, credentials, "verified" or
+ * "last reviewed" claims (on pages or in JSON-LD) until a real review has happened.
  */
 export const SITE = {
-  brand: '[BRAND]',
+  brand: 'ExteriorMath',
+  /** Shown in the legal pages; canonical URLs come from astro.config.mjs. */
+  siteUrl: 'https://exteriormath.com',
   tagline: 'Free roofing, fence and deck calculators. Calculations run in your browser; nothing you enter is stored.',
-  author: '[Author name]',
-  reviewer: '[Reviewer name]',
-  reviewerCredential: 'licensed roofing contractor',
-  /** Shown in the "Formula verified" badge. ISO date; set when a real review happens. */
-  lastReviewed: '[Review date]',
-  contactEmail: '[contact@brand.com]',
+  /** Writes and maintains the calculators and content. */
+  author: 'Salman Ahmed',
+  /** Owns and operates the site (named in the terms and privacy policy). */
+  owner: 'Sawera Nadeem',
+  contactEmail: 'exteriormath@gmail.com',
+  /** Governing law for the terms of use. */
+  jurisdiction: 'Pakistan',
+  /** Effective date of the privacy policy and terms (ISO). */
+  legalEffective: '2026-10-26',
+  hosting: 'Hostinger',
   locale: 'en_US',
   ogImage: '/og-default.png',
 } as const;
@@ -39,6 +48,20 @@ export const TOOLS: NavTool[] = [
     trade: 'Roofing',
   },
   {
+    name: 'Rafter Length',
+    href: '/rafter-length-calculator/',
+    desc: 'Rafter length, roof height and cut angles for a gable roof.',
+    icon: 'M2 14L12 5l10 9 M12 5v12 M5 17h14',
+    trade: 'Roofing',
+  },
+  {
+    name: 'Lean-To & Shed Roof',
+    href: '/lean-to-roof-calculator/',
+    desc: 'Pitch, wall height and rafter length for a single-slope roof.',
+    icon: 'M2 6l20 6 M4 7v13 M20 12v8 M4 20h16',
+    trade: 'Roofing',
+  },
+  {
     name: 'Roofing Materials',
     href: '/roofing-calculator/',
     desc: 'Squares, bundles, underlayment and drip edge.',
@@ -53,6 +76,13 @@ export const TOOLS: NavTool[] = [
     trade: 'Outdoor',
   },
   {
+    name: 'Fence Cost',
+    href: '/fence-cost-calculator/',
+    desc: 'Total and per-foot cost from your own local prices.',
+    icon: 'M12 3v18 M17 7c-1-1.5-3-2-5-2-3 0-5 1.2-5 3.3C7 13 17 10.5 17 15.5 17 18 15 19 12 19c-2.5 0-4.5-.8-5.5-2.5',
+    trade: 'Outdoor',
+  },
+  {
     name: 'Deck',
     href: '/deck-calculator/',
     desc: 'Boards, joists and screws for a rectangular deck.',
@@ -62,6 +92,7 @@ export const TOOLS: NavTool[] = [
 ];
 
 export const COMPANY_LINKS = [
+  { name: 'Home', href: '/' },
   { name: 'About', href: '/about/' },
   { name: 'Contact', href: '/contact/' },
   { name: 'Privacy', href: '/privacy/' },
@@ -69,4 +100,18 @@ export const COMPANY_LINKS = [
   { name: 'Methodology', href: '/methodology/' },
 ];
 
-export const GUIDE_LINKS = [{ name: 'Measuring roof pitch', href: '/guides/how-to-measure-roof-pitch/' }];
+export const GUIDE_LINKS = [
+  { name: 'How to measure roof pitch', href: '/guides/how-to-measure-roof-pitch/' },
+  { name: 'Minimum roof slope by material', href: '/guides/minimum-roof-slope/' },
+];
+
+/** Footer shortcuts to the most useful charts. Each points to a heading id; a test checks they exist. */
+export const CHART_LINKS = [
+  { name: 'Roof pitch to degrees chart', href: '/roof-pitch-calculator/#chart-h' },
+  { name: 'Rafter length table', href: '/rafter-length-calculator/#chart-h' },
+  { name: 'Shingle bundles by roof size', href: '/roofing-calculator/#size-h' },
+  { name: 'Fence post depth', href: '/fence-calculator/#depth-h' },
+  { name: 'Fence materials by length', href: '/fence-calculator/#length-h' },
+  { name: 'Fence cost per foot chart', href: '/fence-cost-calculator/#perfoot-h' },
+  { name: 'Deck boards by deck size', href: '/deck-calculator/#size-h' },
+];

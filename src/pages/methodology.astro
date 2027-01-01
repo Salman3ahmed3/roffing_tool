@@ -6,7 +6,7 @@ import { SITE } from '../config/site';
 <ContentPage
   title="Methodology"
   seoTitle="Calculator Methodology: Formulas, Sources & Testing"
-  description={`How ${SITE.brand} calculators work: every formula, assumption and source, plus how the maths is tested and reviewed.`}
+  description={`How ${SITE.brand} calculators work: every formula, assumption and source, plus how the maths is tested.`}
   lede="Every calculator on this site uses published formulas, states its assumptions and is covered by automated tests. This page collects them in one place."
 >
   <h2>Principles</h2>
@@ -31,6 +31,34 @@ import { SITE } from '../config/site';
     shingles: below 2/12 not permitted, 2/12 to under 4/12 double underlayment (R905.2.2, R905.1.1). Above 9/12 is
     flagged as steep, which is our working threshold, not a code value.
   </p>
+
+  <h2 id="rafters">Rafter length</h2>
+  <div class="code-block">
+    run = (building width − ridge thickness) ÷ 2<br />
+    rafter length = (run + overhang) × √(1 + (pitch ÷ 12)²)<br />
+    ridge height = building width ÷ 2 × pitch ÷ 12<br />
+    plumb cut = atan(pitch ÷ 12) · seat cut = 90° − plumb cut<br />
+    board needed = rafter length + board depth × pitch ÷ 12<br />
+    rafters = 2 × (⌈building length ÷ spacing⌉ + 1)
+  </div>
+  <ul>
+    <li>Gable roof, centered ridge, plumb cuts at the ridge and tail. Board lengths are rounded up to even feet, up to 24 ft.</li>
+    <li>Slopes under 3/12 are flagged because the ridge must be designed as a beam (IRC R802.4.4).</li>
+    <li>Rafter strength, notch limits and snow or wind loads are not checked.</li>
+  </ul>
+
+  <h2 id="lean-to">Lean-to and shed roofs</h2>
+  <div class="code-block">
+    rise = high side − low side · pitch = (rise ÷ depth) × 12<br />
+    rafter length = (depth + overhang) × √(1 + (rise ÷ depth)²)<br />
+    roof area = rafter length × roof length<br />
+    rafters = ⌈roof length ÷ spacing⌉ + 1
+  </div>
+  <ul>
+    <li>Rafter length is along the slope, before end cuts. Overhang is a horizontal measurement past the low side.</li>
+    <li>The slope check uses International Residential Code minimums: lapped metal 3/12, or 1/2:12 with lap sealant; standing seam and membranes 1/4:12; asphalt shingles 2/12.</li>
+    <li>Rafter size, posts, footings and snow or wind loads are not calculated.</li>
+  </ul>
 
   <h2 id="roofing">Roofing materials</h2>
   <div class="code-block">
@@ -63,6 +91,18 @@ import { SITE } from '../config/site';
     <li>Bag yield of 0.0075 ft³ per lb matches common published yields (0.60 ft³ per 80 lb bag). Metric bags use the same ratio.</li>
   </ul>
 
+  <h2 id="fence-cost">Fence cost</h2>
+  <div class="code-block">
+    materials = ((quantity × price) + other) × (1 + extra %)<br />
+    total = (materials + gates) × (1 + tax %) + length × (labor + removal)<br />
+    cost per foot = total ÷ length
+  </div>
+  <ul>
+    <li>Every price is entered by the user. We do not supply, estimate or store prices.</li>
+    <li>Quantities use the fence formulas above, with 10″ × 30″ holes, 6″ of gravel and 80 lb bags.</li>
+    <li>If a price is missing, the total is marked as incomplete.</li>
+  </ul>
+
   <h2 id="deck">Deck</h2>
   <div class="code-block">
     rows = ⌈(depth + gap) ÷ (board width + gap)⌉<br />
@@ -82,15 +122,11 @@ import { SITE } from '../config/site';
     rounding, unit conversion and input validation. The site does not build if a test fails.
   </p>
 
-  <h2>Review</h2>
-  <p>
-    Formulas and content were last reviewed on {SITE.lastReviewed} by {SITE.reviewer}, {SITE.reviewerCredential}.
-    Each tool page shows its own review date.
-  </p>
+  <p>Formulas are shown on this page, based on the cited sources, and covered by automated tests.</p>
 
   <h2>Sources</h2>
   <ol>
-    <li>International Code Council, International Residential Code: R905.1.1, R905.2.2, R905.2.8.5 (roofing); R507 and Table R507.7 (decks).</li>
+    <li>International Code Council, International Residential Code: R905.1.1, R905.2.2, R905.2.8.5, R905.10.2, R905.12.1 (roofing); R802.4.4 (roof framing); R507 and Table R507.7 (decks).</li>
     <li>National Roofing Contractors Association, The NRCA Roofing Manual: Steep-slope Roof Systems.</li>
     <li>U.S. OSHA, 29 CFR 1926.501(b)(13), fall protection in residential construction.</li>
     <li>Manufacturer product data for shingle bundle coverage, underlayment roll coverage and concrete mix yield.</li>

@@ -1,0 +1,187 @@
+---
+import ToolPageLayout from '../layouts/ToolPageLayout.astro';
+import CalcTool from '../components/tools/CalcTool.astro';
+import ToolField from '../components/tools/ToolField.astro';
+import ToolSeg from '../components/tools/ToolSeg.astro';
+import ToolSelect from '../components/tools/ToolSelect.astro';
+import ToolStep from '../components/tools/ToolStep.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { LEANTO_DEFAULTS as D } from '../lib/tools/leanto-tool';
+import type { Faq } from '../lib/seo';
+
+const path = '/lean-to-roof-calculator/';
+const faqs: Faq[] = [
+  {
+    q: 'What is the minimum pitch for a lean-to or shed roof?',
+    a: 'It depends on the roofing. The International Residential Code minimums are 3/12 for lapped metal panels without sealant, 1/2:12 with lap sealant, 1/4:12 for standing seam metal and flat roof membranes, and 2/12 for asphalt shingles.',
+  },
+  {
+    q: 'What is the ideal pitch for a shed roof?',
+    a: 'For most sheds, 3/12 to 4/12 is a practical range. 3/12 meets the code minimum for lapped metal panels, and 4/12 takes asphalt shingles with standard underlayment. A steeper roof drains faster but needs a taller high wall.',
+  },
+  {
+    q: 'How much higher should the high side be?',
+    a: 'Multiply the roof depth in feet by the pitch number. A roof 8 ft deep at 3/12 needs 8 × 3 = 24 inches of height difference, so a 7 ft low side needs a 9 ft high side.',
+  },
+  {
+    q: 'How do I calculate lean-to rafter length?',
+    a: 'Add the overhang to the roof depth, then multiply by the rafter multiplier for your pitch. For an 8 ft deep roof with a 12 inch overhang at 3/12: 9 ft × 1.031 = about 9 ft 3 in, before end cuts.',
+  },
+  {
+    q: 'Is a shed roof the same as a lean-to roof?',
+    a: 'The shape is the same: one flat plane sloping one way. A lean-to is attached to a taller wall, while a shed roof can stand on its own walls. Single slope, mono-pitch and skillion are other names for the same shape.',
+  },
+  {
+    q: 'Does this calculator tell me what size rafters to use?',
+    a: 'No. Rafter size depends on the span, spacing, lumber and your local snow and wind loads. Use the span tables in your local code or ask your building department.',
+  },
+];
+---
+
+<ToolPageLayout
+  title="Lean-To & Shed Roof Pitch Calculator"
+  description="Free lean-to and shed roof pitch calculator. Enter the depth and wall heights to get pitch, angle, rafter length and roof area, with a minimum slope check."
+  lede="Pitch, wall height, rafter length and roof area for a lean-to, shed or porch roof, checked against the minimum slope for your roofing."
+  path={path}
+  trade="Roofing"
+  faqs={faqs}
+>
+  <Fragment slot="tool">
+    <CalcTool
+      spec="leanto"
+      label="Lean-to and shed roof pitch calculator"
+      results={[
+        { key: 'pitch', label: 'Roof pitch' },
+        { key: 'high', label: 'High side height' },
+        { key: 'rafter', label: 'Rafter length' },
+        { key: 'area', label: 'Roof area' },
+      ]}
+      listNote="Rafter lengths are before end cuts. Waste, wall framing, ledger, sheathing, flashing and fasteners are not included."
+    >
+      <ToolStep tool="leanto" n={1} title="Roof slope" hint="Use decimals for part feet, e.g. 7.5 for 7 ft 6 in." units={D.u}>
+        <ToolSeg
+          name="by"
+          legend="What do you know?"
+          value={D.by}
+          options={[{ value: 'walls', label: 'Both heights' }, { value: 'pitch', label: 'The pitch' }]}
+          wide
+        />
+        <ToolField name="run" label="Roof depth" hint="high to low side" suffix="ft" suffixMet="m" value={D.run} />
+        <ToolField name="lo" label="Low side height" suffix="ft" suffixMet="m" value={D.lo} />
+        <ToolField name="hi" label="High side height" suffix="ft" suffixMet="m" value={D.hi} showWhen="by=walls" />
+        <ToolField name="pitch" label="Pitch" hint="rise per 12" suffix="/12" value={D.pitch} showWhen="by=pitch" initiallyHidden />
+        <ToolSelect
+          name="mat"
+          label="Roofing material"
+          value={D.mat}
+          options={[
+            { value: 'lapped', label: 'Corrugated / lapped metal' },
+            { value: 'sealed', label: 'Lapped metal with lap sealant' },
+            { value: 'seam', label: 'Standing seam metal' },
+            { value: 'shingle', label: 'Asphalt shingles' },
+            { value: 'membrane', label: 'Flat roof membrane (EPDM)' },
+          ]}
+        />
+      </ToolStep>
+      <ToolStep tool="leanto" n={2} title="Rafters" hint="Used for rafter length, rafter count and roof area.">
+        <ToolField name="len" label="Roof length" hint="along the wall" suffix="ft" suffixMet="m" value={D.len} />
+        <ToolField name="oh" label="Low side overhang" hint="horizontal" suffix="in" suffixMet="cm" value={D.oh} />
+        <ToolSeg
+          name="sp"
+          legend="Rafter spacing"
+          value={D.sp}
+          options={[
+            { value: '12', label: '12 in', met: '300', labelMet: '300 mm' },
+            { value: '16', label: '16 in', met: '400', labelMet: '400 mm' },
+            { value: '24', label: '24 in', met: '600', labelMet: '600 mm' },
+          ]}
+          wide
+        />
+      </ToolStep>
+    </CalcTool>
+  </Fragment>
+
+  <section class="section" aria-labelledby="how-h">
+    <h2 id="how-h">How to calculate lean-to roof pitch</h2>
+    <p class="prose">
+      Measure the height of the high side and the low side, and the horizontal distance between them. The difference in
+      height is the rise. Divide it by the depth and multiply by 12 to get the pitch.
+    </p>
+    <div class="code-block">
+      rise = high side − low side<br />
+      pitch = (rise ÷ depth) × 12<br />
+      rafter length = (depth + overhang) × √(1 + (rise ÷ depth)²)<br />
+      roof area = rafter length × roof length<br />
+      rafters = ⌈roof length ÷ spacing⌉ + 1
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="chart-h">
+    <h2 id="chart-h">Height difference chart</h2>
+    <p class="prose">How much higher the high side must be than the low side.</p>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Height difference in inches by roof depth and pitch</caption>
+        <thead>
+          <tr><th scope="col">Roof depth</th>{[1, 2, 3, 4, 5, 6].map((p) => <th scope="col">{p}/12</th>)}</tr>
+        </thead>
+        <tbody>
+          {[4, 6, 8, 10, 12, 16].map((d) => (
+            <tr><th scope="row">{d} ft</th>{[1, 2, 3, 4, 5, 6].map((p) => <td>{d * p}″</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="prose">
+      For the lowest slope each roofing type allows, see <a href="/guides/minimum-roof-slope/">minimum roof slope by material</a>. For a roof with
+      two sides, use the <a href="/rafter-length-calculator/">rafter length calculator</a>.
+    </p>
+  </section>
+
+  <AdSlot placement="inContent" class="ad-gap" />
+
+  <section class="section" aria-labelledby="ex-h">
+    <h2 id="ex-h">Worked example</h2>
+    <p class="prose">A lean-to 8 ft deep and 12 ft long, 9 ft at the house and 7 ft at the posts, with a 12″ overhang and rafters every 24″:</p>
+    <div class="code-block">
+      rise = 108″ − 84″ = 24″<br />
+      pitch = 24 ÷ 96 × 12 = <b class="accent">3/12</b> (14.04°)<br />
+      rafter = 108″ × 1.031 = <b>111.3″ (9′ 3.3″)</b><br />
+      area = 9.28 ft × 12 ft = <b>111 sq ft</b><br />
+      rafters = ⌈144 ÷ 24⌉ + 1 = <b>7</b>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="assume-h">
+    <h2 id="assume-h">Assumptions</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Assumptions used by the lean-to roof calculator</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Assumption</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Heights</th><td>Measured to the same point on the rafter at each side, such as its underside.</td></tr>
+          <tr><th scope="row">Rafter length</th><td>Measured along the slope, before plumb cuts and birdsmouths.</td></tr>
+          <tr><th scope="row">Roof length</th><td>Include any overhang at the two ends.</td></tr>
+          <tr><th scope="row">Not calculated</th><td>Rafter size, posts, footings, snow or wind load.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section slot="after-faq" class="section two-col" aria-labelledby="src-h">
+    <div class="col">
+      <h2 class="h-sm" id="src-h">Sources</h2>
+      <ol class="sources">
+        <li>International Code Council, International Residential Code, Sections R905.2.2, R905.10.2 and R905.12.1 (minimum slopes).</li>
+        <li>Your local building code for rafter spans, snow load and permits.</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h2 class="h-sm">Testing</h2>
+      <p class="muted small">
+        Formulas are shown on this page, based on the cited sources, and covered by automated tests.{' '}
+        <a href="/methodology/">Methodology</a>
+      </p>
+    </div>
+  </section>
+</ToolPageLayout>
